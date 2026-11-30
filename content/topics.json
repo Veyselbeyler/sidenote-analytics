@@ -69,7 +69,7 @@
       "intent": "how-to",
       "angle": "Session-scoped versus user-scoped source dimensions, and the combinations that produce empty or misleading rows.",
       "priority": 7,
-      "status": "queued"
+      "status": "published"
     },
     {
       "slug": "ga4-compare-date-ranges",

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+try { if (localStorage.getItem('sn-consent') === 'granted') gtag('consent', 'update', {analytics_storage: 'granted'}); } catch (e) {}
+dataLayer.push({content_group: 'Guides', page_type: 'guide'});
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KLZKFRTD');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find a page's traffic source in GA4 · SideNote</title>
+<meta name="description" content="How to see where a page's traffic comes from in GA4, the difference between first user, session and key event source dimensions, and what to avoid.">
+<link rel="canonical" href="https://sidenoteanalytics.com/guides/ga4-traffic-source-for-a-page/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SideNote Analytics">
+<meta property="og:title" content="Find a page's traffic source in GA4 · SideNote">
+<meta property="og:description" content="How to see where a page's traffic comes from in GA4, the difference between first user, session and key event source dimensions, and what to avoid.">
+<meta property="og:url" content="https://sidenoteanalytics.com/guides/ga4-traffic-source-for-a-page/">
+<meta property="og:image" content="https://sidenoteanalytics.com/img/og.png">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:modified_time" content="2026-11-30">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to find the traffic source of a page in GA4",
+      "description": "How to see where a page's traffic comes from in GA4, the difference between first user, session and key event source dimensions, and what to avoid.",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "mainEntityOfPage": "https://sidenoteanalytics.com/guides/ga4-traffic-source-for-a-page/",
+      "image": "https://sidenoteanalytics.com/img/og.png",
+      "author": { "@type": "Person", "name": "Veysel Mehmetoglu", "url": "https://www.linkedin.com/in/veyselm" },
+      "publisher": { "@type": "Organization", "name": "SideNote Analytics", "url": "https://sidenoteanalytics.com/", "logo": "https://sidenoteanalytics.com/img/icon.png" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sidenoteanalytics.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sidenoteanalytics.com/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "How to find the traffic source of a page in GA4" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=3">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KLZKFRTD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="SideNote Analytics home">
+      <img class="mark" src="/img/logo.svg" alt="" width="42" height="42">
+      <span>SideNote <span class="brand-soft">Analytics</span></span>
+    </a>
+    <nav class="links" aria-label="Sections"><a href="/">Home</a><a href="/guides/">Guides</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a></nav>
+  <article>
+    <h1>How to find the traffic source of a page in GA4</h1>
+    <p class="updated">Updated <time datetime="2026-11-30">November 30, 2026</time> · 5 min read</p>
+
+    <div class="short">
+      <p><b>In short:</b> Use the <b>Landing page</b> report with <b>Session source / medium</b> as a secondary dimension. Session dimensions describe each visit; first-user dimensions describe how someone first found the site; dimensions without a prefix are for key events and show <code>(not set)</code> next to page views.</p>
+    </div>
+
+    <p>To find where a page's traffic comes from in GA4, open <b>Reports &gt; Engagement &gt; Landing page</b>, search for the page and add <b>Session source / medium</b> or <b>Session default channel group</b> as a secondary dimension. That shows which sources brought visits that started on the page. The detail that trips most people up is choosing the right kind of source dimension, because GA4 has three, and only one of them fits this question.</p>
+    <p>This guide explains the three scopes of traffic-source dimensions, which one to use for a page, and the combinations that produce empty or misleading rows.</p>
+
+    <h2>Three kinds of "source" in GA4</h2>
+    <p>GA4 records traffic sources at three levels, and the prefix in the dimension name tells you which one you are looking at:</p>
+    <ul>
+      <li><b>First user</b> dimensions, such as <b>First user source / medium</b>, describe how a person first arrived. The value stays the same every time they come back.</li>
+      <li><b>Session</b> dimensions, such as <b>Session source / medium</b>, describe how each visit started. A returning visitor gets a new value with each new session.</li>
+      <li>Dimensions with <b>no prefix</b>, such as <b>Source</b> and <b>Medium</b>, are used to give credit for key events. For events that are not key events, their value is <code>(not set)</code>.</li>
+    </ul>
+    <p>The standard acquisition reports follow the same split. <b>User acquisition</b> uses the first-user dimensions and answers "where do new people come from?". <b>Traffic acquisition</b> uses the session dimensions and answers "where do visits come from?". Google advises against comparing numbers across the two reports, because they count different things.</p>
+
+    <h2>The right dimension for a page</h2>
+    <p>For almost every page-level question, the session dimensions are the ones you want. They describe the visit in which the page was seen.</p>
+    <p>There are two ways to use them:</p>
+    <ul>
+      <li><b>Landing page report with a session source.</b> Each session is counted once, on its first page. This tells you which sources bring visits that <i>start</i> on the page, which is the right view for SEO, campaigns and referral links. <a href="/guides/ga4-landing-page-report/">Using the GA4 landing page report</a> walks through it.</li>
+      <li><b>A free-form exploration</b> with <b>Page path and screen class</b> and <b>Session source / medium</b>, and <b>Views</b> as the metric. This tells you how many views of the page came from visits that began with each source, including people who reached the page mid-visit.</li>
+    </ul>
+    <p>The first answers "what brings people to this page?". The second answers "where were the people who saw this page originally coming from on that visit?". Both are valid; just be clear which one you are reporting.</p>
+
+    <h2>Combinations to avoid</h2>
+    <ul>
+      <li><b>Page path with Source or Medium (no prefix).</b> These dimensions only carry values for key events. Paired with page views, most rows show <code>(not set)</code>, which looks like broken tracking but is expected behavior.</li>
+      <li><b>First user source to judge a page.</b> First-user dimensions describe how someone found your site the first time, possibly months ago. If a person first came from search and now returns through a newsletter, their views are still credited to search. That is useful for understanding acquisition, but not for judging what brings traffic to a page today.</li>
+      <li><b>Mixing reports.</b> A session count from Traffic acquisition and a user count from User acquisition use different scopes. Putting them in the same table, or calculating a ratio between them, gives a number that means nothing.</li>
+    </ul>
+
+    <h2>An example</h2>
+    <p>Google's own help center describes a visitor who first arrives from Google search and then comes back ten times directly. In <b>User acquisition</b>, all eleven sessions sit in the Google row, because that is how the person was first acquired. In <b>Traffic acquisition</b>, one session is credited to Google, and the ten direct visits are credited to <code>(direct)</code> once they fall outside the lookback window.</p>
+    <p>Apply that to a single page. If this visitor reads your pricing page on each return, the first-user view says search brought eleven visits that included pricing. The session view says search brought one and direct brought ten. The second is the honest answer to "where does the pricing page's traffic come from now?".</p>
+
+    <h2>How GA4 decides a session's source</h2>
+    <p>Session and first-user dimensions use a last-click model across paid and organic channels: a direct visit does not overwrite an earlier known source, within the lookback window. That is why a returning visitor who types your address often keeps the source of their previous visit for a while. Changing the attribution model in your property settings affects only the key event dimensions without a prefix, not the session or first-user ones.</p>
+    <p>The more consistently you tag links with UTM parameters, the fewer visits end up as <code>(direct)</code> or <code>(not set)</code>, and the clearer each page's source breakdown becomes.</p>
+
+    <h2>Common sources for a single page</h2>
+    <p>When you read a page's breakdown, a few patterns are worth knowing:</p>
+    <ul>
+      <li><b>google / organic</b> high on a guide or blog post is what you hope for. Check the same page in Search Console to see which queries bring it.</li>
+      <li><b>(direct) / (none)</b> high on a deep page often means untagged links in emails, chat apps or documents, rather than people typing the address.</li>
+      <li><b>Referral rows from AI assistants</b>, such as chatgpt.com or perplexity.ai, show that tools are citing the page. Visits from their mobile apps often arrive without a referrer and count as direct.</li>
+    </ul>
+
+    <h2>Seeing a page's sources without a report</h2>
+    <p>SideNote Analytics shows the channels and referring sites for the page you are on in Chrome's side panel, with the change from the previous period. It is a quick way to notice that a page has started getting traffic from a new source.</p>
+
+    <h2>Common questions</h2>
+    <h3>Why do I see "(not set)" as the source for my page?</h3>
+    <p>Most often because the dimension has no prefix (Source or Medium), which only carries values for key events. Switch to Session source / medium.</p>
+    <h3>Can I see which source led to a key event on a page?</h3>
+    <p>Yes. Use the dimensions without a prefix, which follow your property's attribution model, or the Model comparison report under Advertising.</p>
+    <p>For more on how scope affects page metrics, see <a href="/guides/how-to-see-ga4-data-for-a-single-page/">How to see GA4 data for a single page</a>.</p>
+
+    <aside class="try" aria-label="SideNote Analytics">
+      <p class="eyebrow">Free Chrome extension</p>
+      <p><b>See a page's GA4 numbers without leaving the page.</b> SideNote Analytics opens the page's sessions, users, engagement and traffic sources in Chrome's side panel, compared with the previous period.</p>
+      <a class="btn primary" href="https://chromewebstore.google.com/detail/sidenote-analytics/bgmgjefpcplopncgohninfdddjmldfml?utm_source=sidenoteanalytics.com&amp;utm_medium=guide&amp;utm_campaign=ga4-traffic-source-for-a-page" data-track="store_click" rel="noopener">Add to Chrome</a>
+    </aside>
+
+    <section class="related" aria-label="More guides">
+      <h2>More guides</h2>
+      <ul>
+        <li><a href="/guides/ga4-landing-page-report/">Using the GA4 landing page report</a></li>
+        <li><a href="/guides/ga4-sessions-vs-users/">Sessions vs. users vs. views in GA4</a></li>
+        <li><a href="/guides/">All guides</a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="sign">SideNote <span class="brand-soft">Analytics</span></span>
+    <p>Questions or feedback? <a href="https://www.linkedin.com/in/veyselm" rel="noopener">Reach out on LinkedIn</a>. Not affiliated with Google. <a href="/guides/">Guides</a> · <a href="/support.html">Support</a> · <a href="/privacy.html">Privacy</a> · <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></p>
+  </div>
+</footer>
+
+<script src="/consent.js?v=5"></script>
+<!-- Cloudflare Web Analytics: cookieless visit counts, independent of consent --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "324d076cd57149ae91cb1d8261f0ad9f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
