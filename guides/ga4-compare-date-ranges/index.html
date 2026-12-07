@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+try { if (localStorage.getItem('sn-consent') === 'granted') gtag('consent', 'update', {analytics_storage: 'granted'}); } catch (e) {}
+dataLayer.push({content_group: 'Guides', page_type: 'guide'});
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KLZKFRTD');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to compare date ranges in GA4 · SideNote</title>
+<meta name="description" content="Compare two periods in GA4 reports and explorations, pick the right comparison option, and tell a real change on a page from normal weekly noise.">
+<link rel="canonical" href="https://sidenoteanalytics.com/guides/ga4-compare-date-ranges/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SideNote Analytics">
+<meta property="og:title" content="How to compare date ranges in GA4 · SideNote">
+<meta property="og:description" content="Compare two periods in GA4 reports and explorations, pick the right comparison option, and tell a real change on a page from normal weekly noise.">
+<meta property="og:url" content="https://sidenoteanalytics.com/guides/ga4-compare-date-ranges/">
+<meta property="og:image" content="https://sidenoteanalytics.com/img/og.png">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to compare date ranges in GA4",
+      "description": "Compare two periods in GA4 reports and explorations, pick the right comparison option, and tell a real change on a page from normal weekly noise.",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "mainEntityOfPage": "https://sidenoteanalytics.com/guides/ga4-compare-date-ranges/",
+      "image": "https://sidenoteanalytics.com/img/og.png",
+      "author": { "@type": "Person", "name": "Veysel Mehmetoglu", "url": "https://www.linkedin.com/in/veyselm" },
+      "publisher": { "@type": "Organization", "name": "SideNote Analytics", "url": "https://sidenoteanalytics.com/", "logo": "https://sidenoteanalytics.com/img/icon.png" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sidenoteanalytics.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sidenoteanalytics.com/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "How to compare date ranges in GA4" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=3">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KLZKFRTD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="SideNote Analytics home">
+      <img class="mark" src="/img/logo.svg" alt="" width="42" height="42">
+      <span>SideNote <span class="brand-soft">Analytics</span></span>
+    </a>
+    <nav class="links" aria-label="Sections"><a href="/">Home</a><a href="/guides/">Guides</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a></nav>
+  <article>
+    <h1>How to compare date ranges in GA4</h1>
+    <p class="updated">Updated <time datetime="2026-12-07">December 7, 2026</time> · 5 min read</p>
+
+    <div class="short">
+      <p><b>In short:</b> Click the date picker in a report, turn on <b>Compare</b>, choose <b>Previous period (match day of week)</b> for most questions, and click <b>Apply</b>. Before acting on a change, check the size of the base, the page's usual weekly swing, and whether the calendar or tracking changed.</p>
+    </div>
+
+    <p>To compare date ranges in GA4, open any standard report, click the date picker in the top right, choose your range, turn on <b>Compare</b> and pick what to compare it with, then click <b>Apply</b>. The quickest reliable option for most questions is <b>Previous period (match day of week)</b>, because it lines up Mondays with Mondays and weekends with weekends.</p>
+    <p>Comparing is easy. Reading the result well is the harder part. This guide covers the comparison options, how to compare periods in an exploration, and how to tell a real change from normal week-to-week noise on a single page.</p>
+
+    <h2>Compare two periods in a standard report</h2>
+    <ol>
+      <li>Open a report, for example <b>Reports &gt; Engagement &gt; Pages and screens</b>.</li>
+      <li>Click the date picker in the top right and choose a preset range, such as <b>Last 7 days</b>, or a custom range in the calendar.</li>
+      <li>Turn on <b>Compare</b> and choose the period to compare with.</li>
+      <li>Click <b>Apply</b>.</li>
+    </ol>
+    <p>The chart and the table then show both periods, so you can read each page's figures for the current range against the earlier one. The date range you set carries over to the other reports you open, but it is not saved for other people using the property, and you cannot fix a specific date range to a report through report customization. The Realtime report has no date picker.</p>
+
+    <h2>Which comparison to choose</h2>
+    <p>GA4 offers three comparison options. Google's help center uses a two-day range, Wednesday January 11 to Thursday January 12, 2023, to show the difference:</p>
+    <ul>
+      <li><b>Previous period (match day of week)</b> compares with Wednesday January 4 to Thursday January 5. The days of the week line up.</li>
+      <li><b>Previous period</b> compares with the days immediately before: Monday January 9 to Tuesday January 10. The days of the week do not line up.</li>
+      <li><b>Previous year</b> compares with the same calendar dates a year earlier, January 11 to 12, 2022, which fell on a Tuesday and a Wednesday.</li>
+    </ul>
+    <p>Most sites have a weekly rhythm. A B2B page is busy on weekdays and quiet on weekends; a recipe page may be the opposite. When the two ranges contain a different mix of weekdays, part of the "change" is just the calendar. That is why the match-day-of-week option is the safest default for ranges shorter than a few weeks.</p>
+    <p>Use <b>Previous year</b> when the page has a strong seasonal pattern, such as a holiday gift guide or a tax-season article, where the previous few weeks are not a fair baseline. Google has removed the option to match the day of week for the previous year, so keep the weekday effect in mind when you read a year-over-year change on a short range.</p>
+
+    <h2>Compare periods in an exploration</h2>
+    <p>Explorations have their own date range, set at the top of the <b>Variables</b> panel, and it is separate from the one in standard reports. For a period comparison on a single page, a simple and transparent approach is to cover both periods in one range and let a time dimension do the splitting:</p>
+    <ol>
+      <li>Create a free-form exploration and set a date range that spans both periods.</li>
+      <li>Add <b>Page path and screen class</b> and a time dimension such as <b>Week</b> or <b>Date</b>, and the metrics you care about, such as <b>Views</b> and <b>Active users</b>.</li>
+      <li>Filter to the page, then switch the visualization to <b>Line chart</b> and set <b>Granularity</b> to day, week or month.</li>
+    </ol>
+    <p>Two details matter here. In explorations, a week starts on Sunday and a month starts on the first day of the month, so the first and last buckets of your range may be partial. And explorations only reach back as far as your property's data retention setting allows, which is 2 months by default. Standard reports are not limited by that setting, so for a long year-over-year comparison, start in the standard reports.</p>
+
+    <h2>Read the change, not just the percentage</h2>
+    <p>A percentage change on its own can mislead, especially for a single page. Before acting on one, check three things.</p>
+    <h3>How big is the base?</h3>
+    <p>Suppose a guide had 40 views last week and 52 this week. That is a 30% increase, which sounds like a trend, but it is 12 extra views. On a page with that little traffic, a single share in a chat group can produce the whole difference. Compare that with a page that went from 4,000 to 5,200 views: the same percentage, but now 1,200 extra views, and far less likely to be chance.</p>
+    <h3>Is the change bigger than the usual swing?</h3>
+    <p>There is no universal threshold for a meaningful change; it depends on the page and the site. A practical way to set your own is to look at the page's last eight to twelve weeks on a weekly line chart. If the week-to-week figures usually move by around 15%, a 10% change this week is within normal variation. A 40% change is worth a closer look.</p>
+    <h3>Did anything else change?</h3>
+    <p>Before crediting a new headline or campaign, rule out the calendar and the measurement itself:</p>
+    <ul>
+      <li><b>Holidays and events</b> in one range but not the other.</li>
+      <li><b>Tracking changes</b>, such as a new consent banner, a tag update or a new filter, which change what is counted rather than how many people visited.</li>
+      <li><b>Incomplete data</b> for the most recent days. Standard reports can keep updating for up to two days, so a range that ends today often looks lower than it will be.</li>
+    </ul>
+
+    <h2>Compare ratios as well as totals</h2>
+    <p>Totals tell you whether more people saw the page. Ratios tell you whether the visits were better. When views of a page rise, also compare its engagement rate and average engagement time across the two periods. If views went up but engagement rate fell, the page may be getting traffic that is less interested in it, for example from a new referral source. <a href="/guides/ga4-engagement-rate-explained/">GA4 engagement rate, explained</a> covers how that rate is calculated.</p>
+    <p>For changes in sessions that start on the page, compare periods in the <a href="/guides/ga4-landing-page-report/">Landing page report</a>, which counts each session once. To see which source drove the change, add a session source as a secondary dimension while the comparison is on.</p>
+
+    <h2>A quicker check while you browse</h2>
+    <p>SideNote Analytics shows each metric for the page you are viewing next to the previous period, in Chrome's side panel. It is a fast way to spot that a page has moved before you open GA4 to look at the details.</p>
+
+    <h2>Common questions</h2>
+    <h3>Why does the comparison stop when I switch reports?</h3>
+    <p>The date range itself carries over between reports. Dimension-based comparisons, such as one country against another, are a separate feature, and switching reports clears them except for the default All users.</p>
+    <h3>Why is this week always lower than last week?</h3>
+    <p>If the current range ends today, the last day or two may still be processing, and today is only partly over. End the range yesterday or earlier for a fair comparison.</p>
+    <h3>Can I compare more than two date ranges at once?</h3>
+    <p>The date picker compares two periods. For a longer view, use a line chart with weekly or monthly granularity, which shows every period in the range side by side.</p>
+
+    <aside class="try" aria-label="SideNote Analytics">
+      <p class="eyebrow">Free Chrome extension</p>
+      <p><b>See a page's GA4 numbers without leaving the page.</b> SideNote Analytics opens the page's sessions, users, engagement and traffic sources in Chrome's side panel, compared with the previous period.</p>
+      <a class="btn primary" href="https://chromewebstore.google.com/detail/sidenote-analytics/bgmgjefpcplopncgohninfdddjmldfml?utm_source=sidenoteanalytics.com&amp;utm_medium=guide&amp;utm_campaign=ga4-compare-date-ranges" data-track="store_click" rel="noopener">Add to Chrome</a>
+    </aside>
+
+    <section class="related" aria-label="More guides">
+      <h2>More guides</h2>
+      <ul>
+        <li><a href="/guides/how-to-see-ga4-data-for-a-single-page/">How to see GA4 data for a single page</a></li>
+        <li><a href="/guides/ga4-engagement-rate-explained/">GA4 engagement rate, explained</a></li>
+        <li><a href="/guides/ga4-landing-page-report/">Using the GA4 landing page report</a></li>
+        <li><a href="/guides/">All guides</a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="sign">SideNote <span class="brand-soft">Analytics</span></span>
+    <p>Questions or feedback? <a href="https://www.linkedin.com/in/veyselm" rel="noopener">Reach out on LinkedIn</a>. Not affiliated with Google. <a href="/guides/">Guides</a> · <a href="/support.html">Support</a> · <a href="/privacy.html">Privacy</a> · <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></p>
+  </div>
+</footer>
+
+<script src="/consent.js?v=5"></script>
+<!-- Cloudflare Web Analytics: cookieless visit counts, independent of consent --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "324d076cd57149ae91cb1d8261f0ad9f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

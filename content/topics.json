@@ -79,7 +79,7 @@
       "intent": "how-to",
       "angle": "Comparison in standard reports and explorations, matching day of week, and when a change is too small to act on.",
       "priority": 8,
-      "status": "queued"
+      "status": "published"
     },
     {
       "slug": "ga4-data-thresholds-and-sampling",
