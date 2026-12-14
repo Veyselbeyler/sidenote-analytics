@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', wait_for_update: 500});
+try { if (localStorage.getItem('sn-consent') === 'granted') gtag('consent', 'update', {analytics_storage: 'granted'}); } catch (e) {}
+dataLayer.push({content_group: 'Guides', page_type: 'guide'});
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KLZKFRTD');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why GA4 numbers don&#39;t match · SideNote</title>
+<meta name="description" content="Why two GA4 views of the same page disagree: data thresholds, sampling, the (other) row, report vs. exploration rules, time zones and processing time.">
+<link rel="canonical" href="https://sidenoteanalytics.com/guides/ga4-data-thresholds-and-sampling/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SideNote Analytics">
+<meta property="og:title" content="Why GA4 numbers don&#39;t match · SideNote">
+<meta property="og:description" content="Why two GA4 views of the same page disagree: data thresholds, sampling, the (other) row, report vs. exploration rules, time zones and processing time.">
+<meta property="og:url" content="https://sidenoteanalytics.com/guides/ga4-data-thresholds-and-sampling/">
+<meta property="og:image" content="https://sidenoteanalytics.com/img/og.png">
+<meta property="article:published_time" content="2026-12-14">
+<meta property="article:modified_time" content="2026-12-14">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Why GA4 numbers differ: thresholds, sampling and time zones",
+      "description": "Why two GA4 views of the same page disagree: data thresholds, sampling, the (other) row, report vs. exploration rules, time zones and processing time.",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "mainEntityOfPage": "https://sidenoteanalytics.com/guides/ga4-data-thresholds-and-sampling/",
+      "image": "https://sidenoteanalytics.com/img/og.png",
+      "author": { "@type": "Person", "name": "Veysel Mehmetoglu", "url": "https://www.linkedin.com/in/veyselm" },
+      "publisher": { "@type": "Organization", "name": "SideNote Analytics", "url": "https://sidenoteanalytics.com/", "logo": "https://sidenoteanalytics.com/img/icon.png" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sidenoteanalytics.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://sidenoteanalytics.com/guides/" },
+        { "@type": "ListItem", "position": 3, "name": "Why GA4 numbers differ: thresholds, sampling and time zones" }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/site.css?v=3">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KLZKFRTD" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="SideNote Analytics home">
+      <img class="mark" src="/img/logo.svg" alt="" width="42" height="42">
+      <span>SideNote <span class="brand-soft">Analytics</span></span>
+    </a>
+    <nav class="links" aria-label="Sections"><a href="/">Home</a><a href="/guides/">Guides</a></nav>
+  </div>
+</header>
+
+<main class="wrap doc guide">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a></nav>
+  <article>
+    <h1>Why GA4 numbers differ: thresholds, sampling and time zones</h1>
+    <p class="updated">Updated <time datetime="2026-12-14">December 14, 2026</time> · 6 min read</p>
+
+    <div class="short">
+      <p><b>In short:</b> Check the data quality indicator first: it flags thresholds, sampling and the <code>(other)</code> row. If it is clear, compare the setup of the two views: filters, date range, metric scope, reporting time zone and whether the last two days are still processing.</p>
+    </div>
+
+    <p>When two GA4 views of the same page disagree, the cause is usually one of a short list: data thresholds hiding small rows, sampling in a large exploration, the <code>(other)</code> row, differences between reports and explorations, the reporting time zone, or data that is still being processed. Each one leaves a clue, and most show up in the data quality indicator at the top of the report or exploration.</p>
+    <p>This guide goes through them in the order worth checking, with what each one looks like and what you can do about it.</p>
+
+    <h2>Start with the data quality indicator</h2>
+    <p>Before comparing numbers, look at the icon at the top of the report or exploration. GA4 uses it to flag thresholding, sampling and the <code>(other)</code> row. If it shows a warning, the explanation for the difference is often right there. If it shows nothing, move on to the definitional causes further down.</p>
+
+    <h2>Data thresholds</h2>
+    <p>Thresholds exist so that nobody viewing a report can infer the identity or sensitive details of an individual user. When they apply, GA4 withholds rows rather than showing small counts, and the indicator says that it has applied thresholding to one or more cards in the report.</p>
+    <p>Google's help center names the situations where data may be withheld:</p>
+    <ul>
+      <li>Reports, explorations or API calls that include <b>demographic data</b>, or audiences defined with demographic data.</li>
+      <li><b>Search query</b> information, where a row can be withheld if there are not enough total users.</li>
+      <li>A <b>narrow date range</b> on a property with low user or event counts.</li>
+    </ul>
+    <p>Thresholds are system defined and cannot be adjusted. The practical fix Google suggests is to expand the date range, which raises the number of users behind each row. For a single page, that often means looking at a month instead of a day, or dropping a demographic dimension you do not need.</p>
+    <p>A typical symptom: a page shows 180 views in Pages and screens, but when you add Age as a secondary dimension the visible rows add up to far less. The missing views have not disappeared; they sit in rows too small to show.</p>
+
+    <h2>Sampling</h2>
+    <p>Sampling happens when the number of events behind a report, exploration or API request exceeds the property's quota. For standard GA4 properties, that limit is 10 million events per query. GA4 360 properties start at 100 million and can go up to 1 billion.</p>
+    <p>When results are sampled, the data quality indicator shows the percentage of data used. Explorations over long date ranges on busy properties are the most common place to see it. To reduce sampling on a standard property, shorten the date range or use a standard report where one answers the question. On 360 properties, the indicator also offers more detailed results in Explore.</p>
+    <p>Even unsampled reports estimate distinct counts such as users and sessions, using a method called HyperLogLog++. Google says the difference is less than 1% in most cases, so a tiny gap between two user counts is normal and not worth chasing.</p>
+
+    <h2>The (other) row</h2>
+    <p>Every table has a row limit. When a report would need more rows than that, GA4 keeps the most common values and groups the rest into a row called <code>(other)</code>. Google treats any dimension with more than 500 values as high cardinality, and combining dimensions multiplies the number of rows needed: 3 device categories by 6 age groups can already produce 18 rows.</p>
+    <p>This matters for pages because page paths are high-cardinality by nature, especially on sites with many URLs or query strings. A small page can end up inside <code>(other)</code> in an exploration with several dimensions, while still appearing in Pages and screens. Google's advice is to prefer standard reports where possible, because they use aggregate tables that make <code>(other)</code> less likely, and to avoid adding high-cardinality dimensions you do not need. Secondary dimensions, filters and comparisons all make the row more likely.</p>
+
+    <h2>Reports and explorations work differently</h2>
+    <p>If a standard report and an exploration disagree and no indicator explains it, check how the two were set up. Google lists several differences:</p>
+    <ul>
+      <li><b>Filtering.</b> The search box in a report is a "contains" match and ignores case. Exploration filters use match types such as "exactly matches" or "begins with", and they are case sensitive. Searching <code>/Pricing</code> in a report finds <code>/pricing</code>; an exploration filter for <code>/Pricing</code> does not.</li>
+      <li><b>Date range.</b> Explorations are limited by your data retention setting. Standard reports are not.</li>
+      <li><b>Supported fields.</b> When you open a report in Explore, fields the exploration does not support are dropped.</li>
+      <li><b>Comparisons</b> in a report become segments when the report is opened in Explore.</li>
+      <li><b>Behavioral modeling.</b> If modeling for consent mode is on, small differences between reports and explorations are expected.</li>
+    </ul>
+    <p>Also make sure both views count the same thing. Sessions that included a page and sessions that started on it are different numbers, which <a href="/guides/ga4-landing-page-report/">Using the GA4 landing page report</a> explains.</p>
+
+    <h2>Time zones</h2>
+    <p>GA4 assigns each event to a day using the property's reporting time zone, not the visitor's. Google's example: if someone visits on a Tuesday in their own time zone while it is still Monday in yours, the visit is recorded on Monday.</p>
+    <p>This explains two common gaps. First, a tool that reports in UTC or in the visitor's local time will split days differently, so daily figures differ even when weekly totals agree. Second, changing the reporting time zone only affects data from that point on, and the change can create a flat spot or a spike on the day it happens. If you see an odd day in a page's history, check the property's change history before blaming the content.</p>
+
+    <h2>Recent data and processing time</h2>
+    <p>Queries covering the last 48 hours can return slightly different results while processing finishes. If one view includes today and the other ends yesterday, they will not match, and the more recent figure will usually rise over the next day or two. For a fair check, compare complete days. <a href="/guides/ga4-compare-date-ranges/">How to compare date ranges in GA4</a> covers this when comparing periods.</p>
+
+    <h2>A quick checklist</h2>
+    <ol>
+      <li>Read the data quality indicator on both views.</li>
+      <li>Confirm both use the same date range, ending at least two days ago.</li>
+      <li>Confirm both use the same metric and scope, such as views, sessions or users.</li>
+      <li>Compare filters: a contains match in a report against an exact, case-sensitive match in an exploration.</li>
+      <li>Remove dimensions you do not need, especially demographics, and widen the range.</li>
+    </ol>
+    <p>SideNote Analytics reads from the GA4 Data API, which is subject to the same thresholds and processing rules. That makes it a useful second opinion for a single page: if its figures match the standard report, the difference you are investigating is probably in the exploration's setup.</p>
+
+    <h2>Common questions</h2>
+    <h3>Can I turn data thresholds off?</h3>
+    <p>No. Thresholds are system defined. You can make them less likely by widening the date range and leaving out demographic dimensions.</p>
+    <h3>Are standard reports ever sampled?</h3>
+    <p>Sampling depends on the number of events in a query, not on the report type, so very large requests can be sampled. In practice, exploring a long date range on a busy property is where it appears most, and the data quality indicator will say so.</p>
+    <h3>Why does GA4 show fewer visits than my server logs or other tools?</h3>
+    <p>Other tools count differently: they may include bots, ignore consent choices or use another time zone. Compare trends rather than exact totals, and keep each tool's definitions in mind.</p>
+
+    <aside class="try" aria-label="SideNote Analytics">
+      <p class="eyebrow">Free Chrome extension</p>
+      <p><b>See a page's GA4 numbers without leaving the page.</b> SideNote Analytics opens the page's sessions, users, engagement and traffic sources in Chrome's side panel, compared with the previous period.</p>
+      <a class="btn primary" href="https://chromewebstore.google.com/detail/sidenote-analytics/bgmgjefpcplopncgohninfdddjmldfml?utm_source=sidenoteanalytics.com&amp;utm_medium=guide&amp;utm_campaign=ga4-data-thresholds-and-sampling" data-track="store_click" rel="noopener">Add to Chrome</a>
+    </aside>
+
+    <section class="related" aria-label="More guides">
+      <h2>More guides</h2>
+      <ul>
+        <li><a href="/guides/how-to-see-ga4-data-for-a-single-page/">How to see GA4 data for a single page</a></li>
+        <li><a href="/guides/ga4-landing-page-report/">Using the GA4 landing page report</a></li>
+        <li><a href="/guides/ga4-compare-date-ranges/">How to compare date ranges in GA4</a></li>
+        <li><a href="/guides/">All guides</a></li>
+      </ul>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="sign">SideNote <span class="brand-soft">Analytics</span></span>
+    <p>Questions or feedback? <a href="https://www.linkedin.com/in/veyselm" rel="noopener">Reach out on LinkedIn</a>. Not affiliated with Google. <a href="/guides/">Guides</a> · <a href="/support.html">Support</a> · <a href="/privacy.html">Privacy</a> · <button type="button" class="link-btn" data-cookie-settings>Cookie settings</button></p>
+  </div>
+</footer>
+
+<script src="/consent.js?v=5"></script>
+<!-- Cloudflare Web Analytics: cookieless visit counts, independent of consent --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "324d076cd57149ae91cb1d8261f0ad9f"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

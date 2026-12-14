@@ -89,7 +89,7 @@
       "intent": "troubleshooting",
       "angle": "The common reasons two GA4 views of the same page disagree, and how to tell which one applies.",
       "priority": 9,
-      "status": "queued"
+      "status": "published"
     },
     {
       "slug": "ga4-page-path-vs-page-location",
